@@ -1,0 +1,13 @@
+# prometheus.yml
+global:
+  scrape_interval: 15s #a cada 15 segundos ele vai coletar as métricas
+
+scrape_configs:
+  - job_name: "prometheus" #monitorando o proprio prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "minha_app" #monitorando a nossa aplicação
+    static_configs:
+      # 'Minha_app' é o nome do serviço definido no docker-compose.yml
+      - targets: ["minha_app:5000"]
